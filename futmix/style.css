@@ -1,0 +1,404 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --fundo: #080f1b;
+  --painel: #142234;
+  --destaque: #35e6ac;
+  --texto: #f1f5f9;
+  --suave: #a3b5c8;
+}
+
+body {
+  margin: 0;
+  padding: clamp(14px, 3vw, 40px);
+  min-height: 100vh;
+  color: var(--texto);
+  font-family: "Segoe UI", Arial, sans-serif;
+
+  background:
+    radial-gradient(ellipse at top left, #163e49, transparent 50%),
+    radial-gradient(ellipse at bottom right, #172d48, transparent 50%),
+    var(--fundo);
+}
+
+/* CABEÇALHO */
+
+.topo,
+.painel,
+#campo {
+  max-width: 1150px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.topo {
+  padding: 18px 0 26px;
+}
+
+.categoria {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #35e6ac18;
+  border: 1px solid #35e6ac55;
+  color: var(--destaque);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.topo h1 {
+  margin: 12px 0 5px;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.topo p {
+  margin: 0;
+  color: var(--suave);
+  font-size: 16px;
+}
+
+/* PAINEL DE CONTROLE */
+
+.painel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 20px;
+  padding: 22px;
+
+  background: linear-gradient(135deg, #1b3044, #101c2b);
+  border: 1px solid #34495f;
+  border-radius: 18px;
+
+  box-shadow:
+    0 12px 30px #0004,
+    inset 0 1px 0 #ffffff0d;
+}
+
+.grupo > label,
+.titulo {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--suave);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* BOTÕES MODERNOS */
+
+button,
+select {
+  padding: 11px 15px;
+  border: 1px solid #3b536a;
+  border-radius: 10px;
+  background: #24384c;
+  color: white;
+
+  font: 600 14px "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+button:hover,
+select:hover {
+  background: #344e65;
+  box-shadow: 0 4px 12px #0003;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+button.principal,
+#btnSeta.ativo {
+  background: var(--destaque);
+  color: #09261c;
+  border-color: var(--destaque);
+}
+
+#editarNumero {
+  background: #ffd34d;
+  color: #241b05;
+  border-color: #e6b62f;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+}
+
+/* CORES DOS UNIFORMES */
+
+.cor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+input[type="color"] {
+  width: 36px;
+  height: 34px;
+  padding: 3px;
+  background: #0b1725;
+  border: 1px solid #52677b;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+fieldset {
+  border: 1px solid #34495f;
+  border-radius: 12px;
+  padding: 8px;
+  margin: 0;
+}
+
+legend {
+  color: var(--suave);
+  font-size: 12px;
+  padding: 0 5px;
+}
+
+/* CAMPO DE FUTEBOL */
+
+#campo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.55;
+  margin-top: 30px;
+  margin-bottom: 25px;
+
+  border-radius: 8px;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #ffffff12,
+      #00000018
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #216d39 0%,
+      #216d39 10%,
+      #2b8345 10%,
+      #2b8345 20%
+    );
+
+  /* Moldura do campo */
+  box-shadow:
+    0 0 0 7px #10251e,
+    0 0 0 11px #647783,
+    0 0 0 13px #263946,
+    0 22px 38px #0008;
+
+  touch-action: none;
+}
+
+/* LINHAS DO CAMPO */
+
+#campo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* JOGADORES */
+
+.jogador {
+  --camisa: var(--cor-mandante, #1556c4);
+  --detalhe: var(--sec-mandante, #ffffff);
+
+  position: absolute;
+  transform: translate(-50%, -50%);
+
+  width: 34px;
+  height: 30px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px 12px 7px 7px;
+
+  background:
+    linear-gradient(
+      110deg,
+      #ffffff66,
+      transparent 35%,
+      #00000044
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--camisa) 0px,
+      var(--camisa) 9px,
+      var(--detalhe) 9px,
+      var(--detalhe) 13px
+    );
+
+  color: white;
+  font-size: 15px;
+  font-weight: 900;
+
+  text-shadow:
+    1px 1px 2px #000,
+    -1px -1px 2px #000;
+
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+/* UNIFORME VISITANTE */
+
+.jogador.adversario {
+  --camisa: var(--cor-visitante, #dc3030);
+  --detalhe: var(--sec-visitante, #ffcc00);
+}
+
+/* CABEÇA 3D */
+
+.jogador::before {
+  content: "";
+
+  position: absolute;
+  top: -17px;
+  left: 7px;
+
+  width: 20px;
+  height: 21px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #ffe3bd,
+    #d8a071 55%,
+    #805035
+  );
+
+  box-shadow:
+    inset 0 4px 0 #35251c,
+    1px 2px 3px #0006;
+}
+
+/* PERNAS */
+
+.jogador::after {
+  content: "";
+
+  position: absolute;
+  top: 28px;
+  left: 6px;
+
+  width: 8px;
+  height: 15px;
+
+  border-radius: 0 0 4px 4px;
+
+  background: linear-gradient(
+    #222 0%,
+    #444 35%,
+    #c7946e 36%,
+    #c7946e 65%,
+    #eee 66%,
+    #eee 83%,
+    #222 84%
+  );
+
+  box-shadow: 14px 0 0 #333;
+}
+
+/* SOMBRA DOS JOGADORES */
+
+.jogador {
+  filter: drop-shadow(2px 5px 3px #0006);
+}
+
+.jogador:active {
+  cursor: grabbing;
+}
+
+/* BOLA */
+
+.bola {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+
+  font-size: 27px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+
+  filter: drop-shadow(2px 4px 3px #0008);
+}
+
+/* SETAS TÁTICAS */
+
+.camada-setas {
+  z-index: 8;
+  pointer-events: none;
+}
+
+#campo.desenhando {
+  cursor: crosshair;
+}
+
+#campo.desenhando .jogador,
+#campo.desenhando .bola {
+  pointer-events: none;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+  .painel {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  button,
+  select {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .topo h1 {
+    font-size: 32px;
+  }
+
+  .jogador {
+    scale: 0.7;
+  }
+
+  #campo {
+    margin-top: 22px;
+    box-shadow:
+      0 0 0 4px #10251e,
+      0 0 0 7px #647783,
+      0 12px 20px #0006;
+  }
+}

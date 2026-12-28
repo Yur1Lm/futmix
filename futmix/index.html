@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Futmix | Mesa Tática</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+
+<header class="topo">
+  <span class="categoria">ANÁLISE ESPORTIVA</span>
+  <h1>⚽ Mesa Tática</h1>
+  <p>Central de formação e movimentação</p>
+</header>
+
+<section class="painel">
+
+  <div class="grupo">
+    <label for="formacao">Formação</label>
+
+    <select id="formacao">
+      <option>4-3-3</option>
+      <option>4-4-2</option>
+      <option>3-5-2</option>
+      <option>4-2-3-1</option>
+    </select>
+  </div>
+
+  <div class="grupo">
+    <label>Ferramentas</label>
+
+    <div class="acoes">
+      <button onclick="montar()">Aplicar</button>
+      <button onclick="adicionarAdversarios()">Adversários</button>
+      <button onclick="adicionarBola()">⚽ Bola</button>
+
+      <button id="editarNumero" onclick="alternarEdicao()">
+        Editar números
+      </button>
+
+      <button onclick="reiniciar()">Reiniciar</button>
+
+      <button id="btnSeta" onclick="modoSeta()">
+        ➜ Colocar seta
+      </button>
+
+      <button onclick="limparSetas()">Apagar setas</button>
+    </div>
+  </div>
+
+  <div class="grupo">
+    <label>Uniformes</label>
+
+    <div class="acoes">
+
+      <label class="cor">
+        <input type="color" id="corMandante" value="#1556c4">
+        Mandante
+      </label>
+
+      <label class="cor">
+        <input type="color" id="secundariaMandante" value="#ffffff">
+        Secundária mandante
+      </label>
+
+      <label class="cor">
+        <input type="color" id="corVisitante" value="#dc3030">
+        Visitante
+      </label>
+
+      <label class="cor">
+        <input type="color" id="secundariaVisitante" value="#ffcc00">
+        Secundária visitante
+      </label>
+
+    </div>
+  </div>
+
+</section>
+
+<div id="campo">
+
+  <svg viewBox="0 0 100 65" preserveAspectRatio="none">
+
+    <g fill="none" stroke="white" stroke-width=".45">
+
+      <rect x="3" y="3" width="94" height="59"/>
+
+      <!-- Linha central -->
+      <path d="M50 3 V62"/>
+
+      <!-- Grandes áreas -->
+      <path d="M3 17 H18 V48 H3"/>
+      <path d="M97 17 H82 V48 H97"/>
+
+      <!-- Pequenas áreas -->
+      <path d="M3 25 H8 V40 H3"/>
+      <path d="M97 25 H92 V40 H97"/>
+
+      <!-- Círculo central -->
+      <circle cx="50" cy="32.5" r="8.5"/>
+
+      <!-- Meias-luas -->
+      <path d="M18 25.62 A8.5 8.5 0 0 1 18 39.38"/>
+      <path d="M82 25.62 A8.5 8.5 0 0 0 82 39.38"/>
+
+    </g>
+
+    <!-- Marcas de pênalti e centro -->
+    <g fill="white">
+      <circle cx="13" cy="32.5" r=".7"/>
+      <circle cx="87" cy="32.5" r=".7"/>
+      <circle cx="50" cy="32.5" r=".6"/>
+    </g>
+
+  </svg>
+
+</div>
+
+</body>
+</html>
